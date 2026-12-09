@@ -208,34 +208,6 @@ The Nominatim call is server-side because browsers cannot set the identifying
 `User-Agent` expected by the service. The rest of the forecast and map data flow
 is client-side after hydration.
 
-## Third-party data and service terms
-
-YWeather is an independent interface. It is not endorsed by the weather, pollen,
-map, or infrastructure providers listed here, and it does not grant any rights to
-their material. Provider terms control and may change; review them before reuse,
-redistribution, commercial use, or high-volume use.
-
-Attribution and use notes:
-
-- Weather data by [Open-Meteo.com](https://open-meteo.com/). Open-Meteo API data
-  is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with
-  attribution requirements; the free API is non-commercial and rate-limited. See
-  the [Open-Meteo license](https://open-meteo.com/en/license) and
-  [terms](https://open-meteo.com/en/terms).
-- Pollen and air-quality inputs include Copernicus Atmosphere Monitoring Service
-  (CAMS) information. Copernicus requires clear and visible attribution. See the
-  [CAMS licence](https://apps.ecmwf.int/datasets/licences/cams/).
-- Radar and satellite layer data by [LibreWXR](https://librewxr.net/). The public
-  API data is offered under CC BY 4.0, while particular upstream sources or regions
-  may carry additional attribution or share-alike requirements.
-- Map data and tiles: © OpenStreetMap contributors; see the
-  [OpenStreetMap copyright page](https://www.openstreetmap.org/copyright). Dark
-  basemap imagery is attributed as © Esri & OpenStreetMap.
-- Fonts, hosting, analytics, and other services remain subject to their providers'
-  own terms and licenses.
-
-This notice is informational rather than legal advice.
-
 ## Architecture
 
 YWeather is a small SSR-capable React application with a mostly client-side data
@@ -348,3 +320,31 @@ only makes it easier to return; it is not a local software installation.
   shown as blank rather than interpolated into certainty.
 - Pressure, dew point, wet-bulb temperature, CAPE, and similar diagnostics are explained
   for context. Only the documented index deductions affect Your Weather Index.
+  
+## Third-party data and service terms
+
+YWeather is an independent interface. It is not endorsed by the weather, pollen,
+map, or infrastructure providers listed here, and it does not grant any rights to
+their material. Provider terms control and may change; review them before reuse,
+redistribution, commercial use, or high-volume use.
+
+Attribution and use notes:
+
+- Weather data by [Open-Meteo.com](https://open-meteo.com/). Open-Meteo API data
+  is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with
+  attribution requirements; the free API is non-commercial and rate-limited. See
+  the [Open-Meteo license](https://open-meteo.com/en/license) and
+  [terms](https://open-meteo.com/en/terms).
+- Pollen and air-quality inputs include Copernicus Atmosphere Monitoring Service
+  (CAMS) information. Copernicus requires clear and visible attribution. See the
+  [CAMS licence](https://apps.ecmwf.int/datasets/licences/cams/).
+- Radar and satellite layer data by [LibreWXR](https://librewxr.net/). The public
+  API data is offered under CC BY 4.0, while particular upstream sources or regions
+  may carry additional attribution or share-alike requirements.
+- Map data and tiles: © OpenStreetMap contributors; see the
+  [OpenStreetMap copyright page](https://www.openstreetmap.org/copyright). Dark
+  basemap imagery is attributed as © Esri & OpenStreetMap.
+- Fonts, hosting, analytics, and other services remain subject to their providers'
+  own terms and licenses.
+
+This notice is informational rather than legal advice.
