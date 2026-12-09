@@ -1,4 +1,4 @@
-# YWeather - https://yweather.vercel.app
+# [YWeather](https://yweather.vercel.app)
 
 **Weather · Pollen · Air quality — one careful view of the hours ahead.**
 
