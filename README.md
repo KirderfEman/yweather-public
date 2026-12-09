@@ -16,7 +16,7 @@ run a local server. The application is built with **TypeScript**, **React 19**,
 comes from free public APIs.
 
 > **Publication boundary:** this repository contains public documentation only.
-> YWeather's source code, assets, development history, and operational files remain private.
+> YWeather's source code, assets, development history, and operational files remain private during work in progress phase.
 
 
 ## Contents
