@@ -185,19 +185,6 @@ health effects.
 
 No API keys or secrets are required.
 
-| Service | Endpoint or integration | Used for | Called from |
-| --- | --- | --- | --- |
-| Open-Meteo Forecast API | `api.open-meteo.com/v1/forecast` | Four-model hourly/daily forecasts, current weather, yesterday, 15-minute precipitation slots | Browser |
-| Open-Meteo Ensemble API | `ensemble-api.open-meteo.com/v1/ensemble` | ICON ensemble temperature members for uncertainty percentiles | Browser |
-| Open-Meteo Air Quality API | `air-quality-api.open-meteo.com/v1/air-quality` | CAMS pollen, AQI, particulate matter, ozone, NO2, dust, smoke, SO2, UV archive/forecast | Browser |
-| Open-Meteo Geocoding API | `geocoding-api.open-meteo.com/v1/search` | City and town search | Browser |
-| OpenStreetMap Nominatim | `nominatim.openstreetmap.org/reverse` | Reverse-geocoding browser geolocation into a place name | Server function |
-| LibreWXR | `api.librewxr.net` | Public radar/satellite tile frames and lightning GeoJSON | Browser |
-| OpenStreetMap tiles | `tile.openstreetmap.org` | Standard base map tiles | Browser |
-| Esri ArcGIS tiles | `server.arcgisonline.com` | Dark base map and labels for the radar thumbnail/modal | Browser |
-| Google Fonts | `fonts.googleapis.com`, `fonts.gstatic.com` | Fraunces and Outfit typefaces | Browser |
-| Vercel Analytics | `@vercel/analytics` | Deployment analytics when hosted with the current Vercel setup | Browser |
-
 The hourly weather request covers temperature, apparent temperature, relative humidity,
 dew point, wet-bulb temperature, vapour-pressure deficit, precipitation probability and
 amount, weather code, wind speed/gusts/direction, cloud cover, UV index, surface pressure,
@@ -213,31 +200,6 @@ is client-side after hydration.
 YWeather is a small SSR-capable React application with a mostly client-side data
 plane.
 
-```text
-Browser / home-screen installation
-  └─ TanStack Start root route
-      └─ lazy-loaded QuorumApp
-          ├─ zustand persisted state hydration
-          │   └─ place, recent places, unit, chart metric, pollen sensitivities
-          ├─ TanStack Query
-          │   ├─ loadAtmosphere()
-          │   │   ├─ Open-Meteo forecast
-          │   │   ├─ Open-Meteo ensemble
-          │   │   └─ Open-Meteo air quality / CAMS pollen
-          │   └─ loadPollenYear() when the CAMS pollen grid is present
-          ├─ deriveHours()
-          │   └─ median model weather, per-model scores, consensus index,
-          │       agreement, pressure deltas, pollen burden, storm flags
-          ├─ Lens
-          │   ├─ particle atmosphere, hero, event list, score receipt
-          │   ├─ nowcast timeline, weather map card, Day Walk
-          └─ Journal
-              ├─ hour rail, timeline chart, daily outlook
-              ├─ comfort bento, air-quality diagnostics
-              └─ species controls, year sparklines, explainers
-
-TanStack Start / Nitro server
-  └─ reversePlace() server function for Nominatim reverse geocoding
 ```
 
 Important architectural properties:
