@@ -183,8 +183,6 @@ health effects.
 
 ## Data connections
 
-No API keys or secrets are required.
-
 The hourly weather request covers temperature, apparent temperature, relative humidity,
 dew point, wet-bulb temperature, vapour-pressure deficit, precipitation probability and
 amount, weather code, wind speed/gusts/direction, cloud cover, UV index, surface pressure,
@@ -200,14 +198,10 @@ is client-side after hydration.
 YWeather is a small SSR-capable React application with a mostly client-side data
 plane.
 
-```
-
 Important architectural properties:
 
 - **No database:** there is nothing server-side to migrate or back up.
 - **No authentication:** there are no accounts, sessions, or user profiles.
-- **Local personalization:** zustand persists preferences to `localStorage` under
-  the `quorum` key, currently schema version 2.
 - **Resilient loading:** forecast, ensemble, and air-quality requests are started
   together; the forecast is required, while ensemble and air-quality failures degrade
   gracefully.
@@ -220,20 +214,13 @@ Important architectural properties:
 
 | Layer | Technology |
 | --- | --- |
-| Language | TypeScript, strict mode |
+| Language | TypeScript |
 | UI | React 19, JSX/TSX |
 | Application framework | TanStack Start, TanStack Router |
 | Build system | Vite 8 |
 | Server runtime/build output | Nitro, Vercel preset |
-| Styling | Tailwind CSS 4 with custom theme tokens |
-| Remote-state management | TanStack Query 5 |
-| Browser state | zustand 5 with persistence |
-| Charts | recharts |
-| Maps | Leaflet |
-| Icons | lucide-react |
 | Hosting target | Vercel/Nitro serverless deployment |
 | Analytics | Vercel Web Analytics |
-| Browser metadata | Web manifest and application icons |
 
 ## How to use the web application
 
